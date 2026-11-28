@@ -193,8 +193,8 @@ class MainActivity : Activity() {
         place(root, moveHint, top = 1000, gravity = Gravity.CENTER_HORIZONTAL)
     }
 
-    /** Manchas do fundo: duas cores do app focado + o azul de destaque. */
-    private fun setAura(a: Int, b: Int, animate: Boolean) = aura.setColors(a, b, ACCENT, animate)
+    /** Manchas do fundo (claro): as três seguem a cor do app focado, pra nenhum card ficar com outro tom. */
+    private fun setAura(a: Int, b: Int, animate: Boolean) = aura.setColors(a, b, a, animate)
 
     override fun onResume() {
         super.onResume()
