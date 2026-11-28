@@ -43,4 +43,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+
+    // APK menor sem mudar nada na tela: metadados do Kotlin que o app não usa (só servem pra reflexão)
+    packaging { resources { excludes += setOf("kotlin/**", "META-INF/*.version", "META-INF/**/*.kotlin_module", "DebugProbesKt.bin") } }
+    dependenciesInfo { includeInApk = false; includeInBundle = false }
 }
