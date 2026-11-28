@@ -210,15 +210,15 @@ h1{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
 .stage[data-look="glass"][data-theme="dark"][data-dark="fume"] .bg{background:#000}
 .stage[data-look="glass"][data-theme="dark"][data-dark="fume"] .circ,.stage[data-look="glass"][data-theme="dark"][data-dark="fume"] .tile,.stage[data-look="glass"][data-theme="dark"][data-dark="fume"] .card.util,.stage[data-look="glass"][data-theme="dark"][data-dark="fume"][data-gcards="clear"] .card:not(.util){box-shadow:inset 0 1px 0 var(--rim)}
 /* ---- visual 4: Vidro fosco (a primeira versão: película translúcida e fosca, manchas de cor do app no fundo) ---- */
-.stage[data-look="frost"]{--card:rgba(255,255,255,.62);--text:#1D1D1F;--support:#55555B;--slit:rgba(120,120,140,.35);background:#E9ECF4}
-.stage[data-look="frost"][data-theme="dark"]{--card:rgba(255,255,255,.10);--text:#F5F5F7;--support:#B4B4BA;--slit:rgba(0,0,0,.55);background:#06070B}
+.stage[data-look="frost"]{--card:rgba(255,255,255,.14);--text:#1D1D1F;--support:#55555B;--slit:rgba(120,120,140,.35);background:#E9ECF4}
+.stage[data-look="frost"][data-theme="dark"]{--card:rgba(255,255,255,.14);--text:#F5F5F7;--support:#B4B4BA;--slit:rgba(0,0,0,.55);background:#06070B}
 .stage[data-look="frost"] .card:not(.util){background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1.5px solid rgba(255,255,255,.32)}
 .stage[data-look="frost"] .card:not(.util) .glyph{color:var(--c1);filter:saturate(1.2)}
 .stage[data-look="frost"][data-theme="dark"] .card:not(.util) .glyph{color:#fff}
 .stage[data-look="frost"] .card:not(.util) .banner{background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 88%,transparent),color-mix(in srgb,var(--c2) 78%,transparent))}
 .stage[data-look="frost"] .card.util,.stage[data-look="frost"] .circ,.stage[data-look="frost"] .tile{color:var(--text);
-  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1.5px solid rgba(255,255,255,.55)}
-.stage[data-look="frost"][data-theme="dark"] .card.util,.stage[data-look="frost"][data-theme="dark"] .circ,.stage[data-look="frost"][data-theme="dark"] .tile{border-color:rgba(255,255,255,.2)}
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1.5px solid rgba(255,255,255,.32)}
+/* relógio, botões e cards de sistema = mesmo vidro dos cards de app (referência) */
 .stage[data-look="frost"] .circ.on{background:var(--accent);border-color:transparent;color:#fff}
 .stage[data-look="frost"] .card.util .banner{background:transparent}
 .stage[data-look="frost"] .card.util .wm,.stage[data-look="frost"] .card.util .glyph,.stage[data-look="frost"] .card.util .banner svg{color:var(--text)}
