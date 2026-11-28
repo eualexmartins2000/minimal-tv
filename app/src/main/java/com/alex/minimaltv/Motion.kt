@@ -60,6 +60,7 @@ class AuraView(ctx: Context, private val strength: Float, private val floorGlow:
     private var anim: ValueAnimator? = null
 
     fun setColors(a: Int, b: Int, c: Int, animate: Boolean) {
+        if (floorGlow) return          // escuro: fundo fixo, sem redesenhar à toa
         val next = intArrayOf(a, b, c)
         if (next.contentEquals(to)) return
         anim?.cancel()

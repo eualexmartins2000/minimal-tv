@@ -956,18 +956,18 @@ class MainActivity : Activity() {
         root.addView(it, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }
 
-    private fun text(size1080: Float, light: Boolean = false, support: Boolean = false) = TextView(this).apply {
+    private fun text(size1080: Float, support: Boolean = false) = TextView(this).apply {
         setTextColor(if (support) SUPPORT else TEXT)
         setTextSize(TypedValue.COMPLEX_UNIT_PX, size1080 * scale)
         includeFontPadding = false
         maxLines = 1
-        typeface = resources.getFont(if (light) R.font.inter_light else R.font.inter_regular)
+        typeface = resources.getFont(R.font.inter_regular)
     }
 
-    private fun place(parent: FrameLayout, v: View, left: Int = 0, top: Int = 0, right: Int = 0, gravity: Int = Gravity.START) {
+    private fun place(parent: FrameLayout, v: View, left: Int = 0, top: Int = 0, gravity: Int = Gravity.START) {
         parent.addView(v, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, gravity or Gravity.TOP
-        ).apply { leftMargin = px(left); topMargin = px(top); rightMargin = px(right) })
+        ).apply { leftMargin = px(left); topMargin = px(top) })
     }
 
     private fun round(color: Int, radius: Float) = GradientDrawable().apply { setColor(color); cornerRadius = radius }

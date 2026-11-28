@@ -10,7 +10,7 @@ LOGOS, _ = json.JSONDecoder().raw_decode(src[i:])
 OUT = {
   'netflix': ('netflix', 'mono'), 'netflix_w': ('netflix', 'bmono'),
   'prime': ('prime', 'mono'), 'prime_w': ('prime', 'bmono'),
-  'youtube': ('youtube', 'mono'),
+  'youtube': ('youtube', 'mono'), 'youtube_w': ('youtube', 'bmono'),
   'play': ('play', 'mono'),
   'cdntv': ('cdntv', 'mono'), 'cdntv_w': ('cdntv', 'bmono'),
   'megafute': ('megafute', 'mono'), 'megafute_w': ('megafute', 'bcolor'),

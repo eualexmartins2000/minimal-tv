@@ -22,7 +22,7 @@ object Brands {
     private val netflix = Brand(c("#E50914"), c("#6D0309"), WHITE, R.drawable.logo_netflix, 62, R.drawable.logo_netflix_w, 60)
     private val prime = Brand(c("#1399FF"), c("#08407F"), WHITE, R.drawable.logo_prime, 112, R.drawable.logo_prime_w, 62)
     private val globoplay = Brand(c("#F50234"), c("#730019"), WHITE, R.drawable.logo_globoplay, 150, R.drawable.logo_globoplay_w, 60)
-    private val youtube = Brand(c("#FF3B30"), c("#7A1410"), WHITE, R.drawable.logo_youtube, 136, R.drawable.logo_youtube, 64)
+    private val youtube = Brand(c("#FF3B30"), c("#7A1410"), WHITE, R.drawable.logo_youtube, 136, R.drawable.logo_youtube_w, 56)
     private val megafute = Brand(c("#17181A"), c("#08090A"), c("#FF5858"), R.drawable.logo_megafute, 104, R.drawable.logo_megafute_w, 54, WHITE, R.drawable.logo_megafute_w_accent)
     private val cdntv = Brand(c("#FF6A1F"), c("#B83A06"), WHITE, R.drawable.logo_cdntv, 100, R.drawable.logo_cdntv_w, 60)
     private val downloader = Brand(c("#F47921"), c("#8F4208"), WHITE, R.drawable.logo_downloader, 112, R.drawable.logo_downloader_w, 72)

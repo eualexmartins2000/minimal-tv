@@ -49,9 +49,20 @@
   `prime-stacked.svg`, `prime-horizontal.svg`, `google-play-color.svg`, `google-play-mono.svg`).
   Netflix: símbolo "N" (card quadrado) em `netflix-n-color.svg` (vermelho chapado) e `netflix-n-mono.svg` (preto), imagens-fonte em `design/logos/netflix-n-*-src.*`; letreiro NETFLIX no banner.
   CDNTV: o "D" com play é o SÍMBOLO (card quadrado): `cdntv-symbol-color.svg` (laranja #F5611B) e `cdntv-symbol-mono.svg`; logo completo "cDn TV" no banner: `cdntv-full-color.svg` (laranja + cinza #5B6264) e `cdntv-full-mono.svg`. O original é card branco com logo colorido.
+  YouTube: símbolo (card) do Brandfetch; logo horizontal (banner, símbolo + "YouTube") vetorizado da imagem da Wikipedia
+  que o Alex mandou (`youtube-horizontal-mono.svg`/`-color.svg`, fontes `youtube-*-src.png`). Downloader horizontal = símbolo + texto
+  em Liberation Sans Bold (`downloader-horizontal-*.svg`).
   Sem logo utilizável: apps de sistema. Esses usam o ícone do app.
 - MEGAFUT(E) é o app que a TV chama de MegaTV. A cor ORIGINAL da marca é o **vermelho `#FF5858`** (confirmado
   pelo Alex), não o verde. Logo no app = "M" (`design/logos/megafut-symbol-red.svg`, card quadrado) + letreiro
   MEGAFUTE (`design/logos/megafute-wordmark-red.svg`, banner), os dois no mesmo vermelho. O verde-limão
   `#C6F831` era outra variante e NÃO deve ser usado (arquivos apagados).
 - A TV nunca busca logo na internet: os arquivos são embutidos no app em tempo de build.
+  Fluxo: logos no protótipo (`LOGOS` em prototype/launcher.html) -> `python3 tools/logos_to_vector.py` gera
+  `app/src/main/res/drawable/logo_*.xml` (caminhos absolutos, sem transformações; partes de cor fixa em `*_accent.xml`).
+
+## Protótipo -> APK
+- `prototype/launcher.html` é a referência visual (artefato no claude.ai). Não vira APK sozinho:
+  o Claude traduz o que foi aprovado para o código Android (Kotlin em `app/src/main/java/com/alex/minimaltv/`).
+- Visual escolhido: Vidro. Claro = vidro branco + manchas da cor do app. Escuro = em teste (Grafite / Aurora suave / Fumê).
+- "Modelos salvos" do protótipo ficam no banco do artefato (coleção `modelos`); o Claude lê com ArtifactData.
