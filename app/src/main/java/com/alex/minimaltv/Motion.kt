@@ -5,7 +5,6 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
@@ -48,10 +47,10 @@ object Motion {
 }
 
 /**
- * Fundo do tema Vidro: três manchas de cor suaves (círculos com degradê radial, sem desfoque de verdade,
+ * Fundo do tema Vidro claro (o escuro é preto chapado, sem esta view): três manchas de cor suaves (círculos com degradê radial, sem desfoque de verdade,
  * então é leve pra TV). As cores acompanham o app focado, com transição suave.
  */
-class AuraView(ctx: Context, private val strength: Float, private val floorGlow: Boolean = false) : View(ctx) {
+class AuraView(ctx: Context, private val strength: Float) : View(ctx) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val eval = ArgbEvaluator()
     private var from = intArrayOf(0, 0, 0)
@@ -60,7 +59,6 @@ class AuraView(ctx: Context, private val strength: Float, private val floorGlow:
     private var anim: ValueAnimator? = null
 
     fun setColors(a: Int, b: Int, c: Int, animate: Boolean) {
-        if (floorGlow) return          // escuro: fundo fixo, sem redesenhar à toa
         val next = intArrayOf(a, b, c)
         if (next.contentEquals(to)) return
         anim?.cancel()
@@ -89,13 +87,6 @@ class AuraView(ctx: Context, private val strength: Float, private val floorGlow:
     }
 
     override fun onDraw(c: Canvas) {
-        if (floorGlow) {
-            // Escuro "Fumê": cinza-escuro com uma luz cinza subindo de baixo (protótipo: #2A2C33 -> #16171B -> #101114)
-            paint.shader = LinearGradient(0f, height.toFloat(), 0f, 0f,
-                intArrayOf(Color.rgb(42, 44, 51), Color.rgb(22, 23, 27), Color.rgb(16, 17, 20)), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
-            c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
-            return
-        }
         val s = width / 1920f
         blob(c, 1500 * s, 170 * s, 600 * s, cur[0])
         blob(c, 190 * s, 870 * s, 540 * s, cur[1])

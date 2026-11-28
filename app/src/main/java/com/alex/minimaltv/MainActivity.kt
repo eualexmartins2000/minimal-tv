@@ -30,6 +30,7 @@ import java.text.SimpleDateFormat
 import java.util.Collections
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -56,7 +57,7 @@ class MainActivity : Activity() {
     private fun applyPalette() {
         fun c(h: String) = Color.parseColor(h)
         fun w(a: Float) = Color.argb((a * 255).roundToInt(), 255, 255, 255)
-        BASE = c(if (dark) "#101114" else "#E9ECF4")      // escuro "Fumê": cinza-escuro, não preto
+        BASE = c(if (dark) "#000000" else "#E9ECF4")      // escuro: preto chapado, sem efeito nenhum
         CARD = c(if (dark) "#2C2C2E" else "#FFFFFF")
         TEXT = c(if (dark) "#D6D8E0" else "#10213D")      // escuro: branco apagado (menos luz na TV)
         SUPPORT = c(if (dark) "#9EA3BF" else "#34476B")
@@ -145,12 +146,22 @@ class MainActivity : Activity() {
     private val tick = object : Runnable {
         override fun run() {
             val now = Date()
-            setFlip(SimpleDateFormat("HHmm", locale).format(now))
-            val wd = cap(SimpleDateFormat("EEEE", locale).format(now))
-            val mo = cap(SimpleDateFormat("MMMM", locale).format(now))
-            date.text = "$wd, ${SimpleDateFormat("d", locale).format(now)} de $mo de ${SimpleDateFormat("yyyy", locale).format(now)} em ${Weather.cached(this@MainActivity)}"
+            val tz = zone()
+            fun f(p: String) = SimpleDateFormat(p, locale).apply { timeZone = tz }.format(now)
+            setFlip(f("HHmm"))
+            date.text = "${cap(f("EEEE"))}, ${f("d")} de ${cap(f("MMMM"))} de ${f("yyyy")} em ${Weather.cached(this@MainActivity)}"
             date.postDelayed(this, 10_000)
         }
+    }
+
+    /**
+     * Fuso horário: relê o do sistema a cada tique (o Java guarda o da abertura do app e não percebe mudanças).
+     * Se a TV estiver sem fuso (UTC/GMT), usa o de Colméia-TO (America/Araguaina, UTC-3).
+     */
+    private fun zone(): TimeZone {
+        TimeZone.setDefault(null)
+        val tz = TimeZone.getDefault()
+        return if (tz.id in setOf("GMT", "UTC", "Etc/UTC", "Etc/GMT", "GMT+00:00")) TimeZone.getTimeZone("America/Araguaina") else tz
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -166,8 +177,8 @@ class MainActivity : Activity() {
 
         root = FrameLayout(this).apply { setBackgroundColor(BASE) }
         setContentView(root)
-        aura = AuraView(this, auraStrength, floorGlow = dark)
-        root.addView(aura, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        aura = AuraView(this, auraStrength)
+        if (!dark) root.addView(aura, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))   // escuro: sem fundo desenhado
         setAura(Color.parseColor("#6C4CF1"), Color.parseColor("#2C1A8C"), false)
         home = layer()
         grid = layer().apply { visibility = View.GONE }
@@ -825,13 +836,8 @@ class MainActivity : Activity() {
                 val ratio = d.intrinsicWidth.toFloat() / d.intrinsicHeight
                 val h = min(px(brand.bannerH * (if (glassCards) 1.35f else 1f)), (px(CARD_W_ON - 76) / ratio).roundToInt())
                 val w = (h * ratio).roundToInt()
-                banner.addView(ImageView(context).apply { setImageDrawable(d); setColorFilter(if (glassCards) TEXT else brand.bannerInk, PorterDuff.Mode.SRC_IN) },
+                banner.addView(ImageView(context).apply { setImageDrawable(d); setColorFilter(if (glassCards) TEXT else Color.WHITE, PorterDuff.Mode.SRC_IN) },
                     FrameLayout.LayoutParams(w, h, Gravity.BOTTOM or Gravity.START).apply { leftMargin = px(38); bottomMargin = px(30) })
-                if (brand.bannerAccent != 0) {
-                    // Parte do logo com cor própria (vermelho), sobreposta, sem tingir
-                    banner.addView(ImageView(context).apply { setImageDrawable(this@MainActivity.getDrawable(brand.bannerAccent)) },
-                        FrameLayout.LayoutParams(w, h, Gravity.BOTTOM or Gravity.START).apply { leftMargin = px(38); bottomMargin = px(30) })
-                }
             } else {
                 bannerImg = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
                 banner.addView(bannerImg, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
@@ -844,7 +850,7 @@ class MainActivity : Activity() {
                     util -> { setImageResource(glyph); setColorFilter(TEXT, PorterDuff.Mode.SRC_IN); alpha = .7f }
                     brand != null -> {
                         val d = this@MainActivity.getDrawable(brand.cardLogo)!!.mutate()
-                        setImageDrawable(d); setColorFilter(if (glassCards) TEXT else brand.ink, PorterDuff.Mode.SRC_IN)
+                        setImageDrawable(d); setColorFilter(if (glassCards) TEXT else Color.WHITE, PorterDuff.Mode.SRC_IN)
                     }
                     else -> setImageDrawable(icon)
                 }

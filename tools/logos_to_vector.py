@@ -13,14 +13,14 @@ OUT = {
   'youtube': ('youtube', 'mono'), 'youtube_w': ('youtube', 'bmono'),
   'play': ('play', 'mono'),
   'cdntv': ('cdntv', 'mono'), 'cdntv_w': ('cdntv', 'bmono'),
-  'megafute': ('megafute', 'mono'), 'megafute_w': ('megafute', 'bcolor'),
+  'megafute': ('megafute', 'mono'), 'megafute_w': ('megafute', 'bmono'),
   'downloader': ('downloader', 'mono'), 'downloader_w': ('downloader', 'bmono'),
   'globoplay': ('globoplay', 'mono'), 'globoplay_w': ('globoplay', 'bmono'),
   'alexa': ('alexa', 'mono'),
 }
 # Logos de duas cores: as partes com cor própria (fill != currentColor) vão pra um segundo arquivo <nome>_accent,
 # com a cor fixa; o resto continua branco e o app pinta com a cor do tema.
-SPLIT = {'megafute_w'}
+SPLIT = set()   # ex.: {'megafute_w'} (hoje nenhum)
 def num(x): return ('%g' % float(x))
 
 TOK = re.compile(r'([MmLlHhVvCcSsQqTtAaZz])|(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)')

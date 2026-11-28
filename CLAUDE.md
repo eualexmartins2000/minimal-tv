@@ -54,8 +54,8 @@
   em Liberation Sans Bold (`downloader-horizontal-*.svg`).
   Sem logo utilizável: apps de sistema. Esses usam o ícone do app.
 - MEGAFUT(E) é o app que a TV chama de MegaTV. A cor ORIGINAL da marca é o **vermelho `#FF5858`** (confirmado
-  pelo Alex), não o verde. Logo no app = "M" (`design/logos/megafut-symbol-red.svg`, card quadrado) + letreiro
-  MEGAFUTE (`design/logos/megafute-wordmark-red.svg`, banner), os dois no mesmo vermelho. O verde-limão
+  pelo Alex), não o verde. Logo no app = "M" (card quadrado) + letreiro MEGAFUTE (banner).
+  Desde 28/11/2026 segue o padrão dos outros: card VERMELHO `#FF5858` e logo BRANCO (pedido do Alex). O verde-limão
   `#C6F831` era outra variante e NÃO deve ser usado (arquivos apagados).
 - A TV nunca busca logo na internet: os arquivos são embutidos no app em tempo de build.
   Fluxo: logos no protótipo (`LOGOS` em prototype/launcher.html) -> `python3 tools/logos_to_vector.py` gera
@@ -65,5 +65,5 @@
 - `prototype/launcher.html` é a referência visual (artefato no claude.ai). Não vira APK sozinho:
   o Claude traduz o que foi aprovado para o código Android (Kotlin em `app/src/main/java/com/alex/minimaltv/`).
 - Visual escolhido (modelos salvos em 28/11/2026): Vidro com cards transparentes (só o logo) nos dois temas, ícones cheios,
-  logos mono, mola. Claro = vidro branco + manchas da cor do app. Escuro = Fumê (cinza-escuro, luz cinza de baixo).
+  logos mono, mola. Claro = vidro branco + manchas da cor do app. Escuro = preto chapado, sem efeito (placas de vidro Fumê por cima).
 - "Modelos salvos" do protótipo ficam no banco do artefato (coleção `modelos`); o Claude lê com ArtifactData.
