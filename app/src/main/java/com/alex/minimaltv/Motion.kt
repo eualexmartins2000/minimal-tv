@@ -90,9 +90,9 @@ class AuraView(ctx: Context, private val strength: Float, private val floorGlow:
 
     override fun onDraw(c: Canvas) {
         if (floorGlow) {
-            // Escuro: preto chapado com só uma luz cinza subindo de baixo
-            paint.shader = LinearGradient(0f, height.toFloat(), 0f, height * 0.38f,
-                intArrayOf(Color.rgb(37, 39, 45), Color.rgb(11, 11, 13), Color.BLACK), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
+            // Escuro "Fumê": cinza-escuro com uma luz cinza subindo de baixo (protótipo: #2A2C33 -> #16171B -> #101114)
+            paint.shader = LinearGradient(0f, height.toFloat(), 0f, 0f,
+                intArrayOf(Color.rgb(42, 44, 51), Color.rgb(22, 23, 27), Color.rgb(16, 17, 20)), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
             c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
             return
         }

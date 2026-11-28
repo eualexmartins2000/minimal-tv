@@ -51,18 +51,18 @@ class MainActivity : Activity() {
     private var EDGE = 0       // borda fina do vidro
     private var SLIT = 0       // fresta das placas do relógio
     private var auraStrength = 0.5f
-    private var glassCards = false   // cards de app transparentes (só o logo em cor de texto); padrão: escuro sim, claro não
+    private var glassCards = true    // cards de app transparentes (só o logo em cor de texto); modelo salvo do Alex: sim nos dois temas
 
     private fun applyPalette() {
         fun c(h: String) = Color.parseColor(h)
         fun w(a: Float) = Color.argb((a * 255).roundToInt(), 255, 255, 255)
-        BASE = c(if (dark) "#000000" else "#E9ECF4")
+        BASE = c(if (dark) "#101114" else "#E9ECF4")      // escuro "Fumê": cinza-escuro, não preto
         CARD = c(if (dark) "#2C2C2E" else "#FFFFFF")
         TEXT = c(if (dark) "#D6D8E0" else "#10213D")      // escuro: branco apagado (menos luz na TV)
         SUPPORT = c(if (dark) "#9EA3BF" else "#34476B")
         ACCENT = c(if (dark) "#0A84FF" else "#007AFF")
         // Manchas mais fracas que no protótipo: a TV mostra áreas coloridas grandes bem mais claras que o monitor
-        if (dark) { GL1 = w(.07f); GL2 = w(.03f); GL3 = w(.05f); EDGE = w(.10f); SLIT = w(.12f); auraStrength = 0f }
+        if (dark) { GL1 = w(.12f); GL2 = w(.05f); GL3 = w(.08f); EDGE = w(.14f); SLIT = w(.12f); auraStrength = 0f }   // Fumê
         else { GL1 = w(.46f); GL2 = w(.12f); GL3 = w(.26f); EDGE = w(.55f); SLIT = w(.55f); auraStrength = .42f }
     }
 
@@ -160,7 +160,7 @@ class MainActivity : Activity() {
 
         dark = getSharedPreferences("minimaltv", MODE_PRIVATE).getBoolean("dark", false)
         applyPalette()
-        getSharedPreferences("minimaltv", MODE_PRIVATE).let { glassCards = if (it.contains("glassCards")) it.getBoolean("glassCards", false) else dark }
+        getSharedPreferences("minimaltv", MODE_PRIVATE).let { glassCards = it.getBoolean("glassCards2", true) }
         loadCircleOrder()
         window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(BASE))
 
@@ -516,7 +516,7 @@ class MainActivity : Activity() {
     private fun circleMenu(anchor: View, id: Int) {
         val items = mutableListOf<Pair<String, () -> Unit>>("Mover" to { startMoveCircle(id) })
         if (id == 1) items.add((if (glassCards) "Cards coloridos" else "Cards transparentes") to {
-            getSharedPreferences("minimaltv", MODE_PRIVATE).edit().putBoolean("glassCards", !glassCards).apply()
+            getSharedPreferences("minimaltv", MODE_PRIVATE).edit().putBoolean("glassCards2", !glassCards).apply()
             recreate()
         })
         if (id == 2) items.add("Armazenamento" to { openSettings(Settings.ACTION_INTERNAL_STORAGE_SETTINGS) })

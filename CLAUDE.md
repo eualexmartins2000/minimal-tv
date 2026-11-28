@@ -64,5 +64,6 @@
 ## Protótipo -> APK
 - `prototype/launcher.html` é a referência visual (artefato no claude.ai). Não vira APK sozinho:
   o Claude traduz o que foi aprovado para o código Android (Kotlin em `app/src/main/java/com/alex/minimaltv/`).
-- Visual escolhido: Vidro. Claro = vidro branco + manchas da cor do app. Escuro = em teste (Grafite / Aurora suave / Fumê).
+- Visual escolhido (modelos salvos em 28/11/2026): Vidro com cards transparentes (só o logo) nos dois temas, ícones cheios,
+  logos mono, mola. Claro = vidro branco + manchas da cor do app. Escuro = Fumê (cinza-escuro, luz cinza de baixo).
 - "Modelos salvos" do protótipo ficam no banco do artefato (coleção `modelos`); o Claude lê com ArtifactData.
