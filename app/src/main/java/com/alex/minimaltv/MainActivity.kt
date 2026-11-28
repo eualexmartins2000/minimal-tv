@@ -827,6 +827,11 @@ class MainActivity : Activity() {
                 val w = (h * ratio).roundToInt()
                 banner.addView(ImageView(context).apply { setImageDrawable(d); setColorFilter(if (glassCards) TEXT else brand.bannerInk, PorterDuff.Mode.SRC_IN) },
                     FrameLayout.LayoutParams(w, h, Gravity.BOTTOM or Gravity.START).apply { leftMargin = px(38); bottomMargin = px(30) })
+                if (brand.bannerAccent != 0) {
+                    // Parte do logo com cor própria (vermelho), sobreposta, sem tingir
+                    banner.addView(ImageView(context).apply { setImageDrawable(this@MainActivity.getDrawable(brand.bannerAccent)) },
+                        FrameLayout.LayoutParams(w, h, Gravity.BOTTOM or Gravity.START).apply { leftMargin = px(38); bottomMargin = px(30) })
+                }
             } else {
                 bannerImg = ImageView(context).apply { scaleType = ImageView.ScaleType.CENTER_CROP }
                 banner.addView(bannerImg, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))

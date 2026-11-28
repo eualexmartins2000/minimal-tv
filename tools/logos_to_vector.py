@@ -13,11 +13,14 @@ OUT = {
   'youtube': ('youtube', 'mono'),
   'play': ('play', 'mono'),
   'cdntv': ('cdntv', 'mono'), 'cdntv_w': ('cdntv', 'bmono'),
-  'megafute': ('megafute', 'mono'), 'megafute_w': ('megafute', 'bmono'),
+  'megafute': ('megafute', 'mono'), 'megafute_w': ('megafute', 'bcolor'),
   'downloader': ('downloader', 'mono'), 'downloader_w': ('downloader', 'bmono'),
   'globoplay': ('globoplay', 'mono'), 'globoplay_w': ('globoplay', 'bmono'),
   'alexa': ('alexa', 'mono'),
 }
+# Logos de duas cores: as partes com cor própria (fill != currentColor) vão pra um segundo arquivo <nome>_accent,
+# com a cor fixa; o resto continua branco e o app pinta com a cor do tema.
+SPLIT = {'megafute_w'}
 def num(x): return ('%g' % float(x))
 
 TOK = re.compile(r'([MmLlHhVvCcSsQqTtAaZz])|(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)')
@@ -85,7 +88,7 @@ for name, (k, f) in OUT.items():
     for g in re.findall(r'<g\b([^>]*)>', svg):
         gt = transform_of(g)
         gts = (gts[0]*gt[0], gts[1]*gt[1], gts[0]*gt[2]+gts[2], gts[1]*gt[3]+gts[3])
-    body = ''
+    body = ''; accent = ''
     for attrs in re.findall(r'<path\b([^>]*?)/?>', svg):
         d = html.unescape(re.search(r'\bd="([^"]+)"', attrs).group(1))
         pt = transform_of(attrs)
@@ -93,10 +96,15 @@ for name, (k, f) in OUT.items():
         # origem do viewBox vira (0,0)
         t = (t[0], t[1], t[2]-vb[0], t[3]-vb[1])
         eo = root_evenodd or 'evenodd' in attrs
-        body += '    <path android:fillColor="#FFFFFF"%s android:pathData="%s" />\n' % (' android:fillType="evenOdd"' if eo else '', bake(d, t))
+        fm = re.search(r'\bfill="(#[0-9A-Fa-f]{6})"', attrs)
+        line = '    <path android:fillColor="%s"%s android:pathData="%s" />\n' % (fm.group(1) if (name in SPLIT and fm) else '#FFFFFF', ' android:fillType="evenOdd"' if eo else '', bake(d, t))
+        if name in SPLIT and fm: accent += line
+        else: body += line
     xml = ('<?xml version="1.0" encoding="utf-8"?>\n'
            '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
            '    android:width="%sdp" android:height="%sdp"\n'
            '    android:viewportWidth="%s" android:viewportHeight="%s">\n%s</vector>\n') % (num(vb[2]), num(vb[3]), num(vb[2]), num(vb[3]), body)
     open(os.path.join(ROOT, 'app/src/main/res/drawable/logo_%s.xml' % name), 'w', encoding='utf-8').write(xml)
+    if accent:
+        open(os.path.join(ROOT, 'app/src/main/res/drawable/logo_%s_accent.xml' % name), 'w', encoding='utf-8').write(xml.replace(body, accent))
     print(name, len(xml))
